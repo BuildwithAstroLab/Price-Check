@@ -186,7 +186,7 @@ global.fetch = async (input, init = {}) => {
       const authUser = supabaseAuthUsers.get(normalizedEmail);
       if (
         !authUser ||
-        authBody.type !== "email" ||
+        authBody.type !== "signup" ||
         authBody.token !== "123456"
       ) {
         return respond(
@@ -1438,7 +1438,7 @@ test("email OTP verification creates the PriceCheck session after confirmation",
   assert.match(response.headers.get("set-cookie"), /HttpOnly/);
   assert.equal(lastSupabaseAuthRequest.path, "/auth/v1/verify");
   assert.deepEqual(lastSupabaseAuthRequest.body, {
-    type: "email",
+    type: "signup",
     token: "123456",
     email: "otp-user@example.com",
   });

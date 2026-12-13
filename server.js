@@ -991,7 +991,7 @@ app.post("/api/auth/verify-email", async (req, res) => {
 
   try {
     const { user } = await requestSupabaseAuth("verify", {
-      type: "email",
+      type: "signup",
       token,
       email,
     });
